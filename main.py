@@ -16,11 +16,11 @@ app = FastAPI(
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Comprehensive NSE watchlist tickers (72 stocks across key growth sectors)
+# Comprehensive NSE watchlist tickers (70 stocks across key growth sectors)
 WATCHLIST_TICKERS = [
-    # Platform/Fintech/Capital Markets (19 stocks)
+    # Platform/Fintech/Capital Markets (18 stocks)
     "SWIGGY.NS", "ETERNAL.NS", "NYKAA.NS", "POLICYBZR.NS", "DELHIVERY.NS", 
-    "ANGELONE.NS", "NSDL.NS", "CAMS.NS", "KFINTECH.NS", "CDSL.NS", 
+    "ANGELONE.NS", "CAMS.NS", "KFINTECH.NS", "CDSL.NS", 
     "BSE.NS", "MCX.NS", "JIOFIN.NS", "NUVAMA.NS", "MOTILALOFS.NS", 
     "360ONE.NS", "HDFCAMC.NS", "UTIAMC.NS", "NAM-INDIA.NS",
     
@@ -33,10 +33,10 @@ WATCHLIST_TICKERS = [
     "BSOFT.NS", "HCLTECH.NS", "PERSISTENT.NS", "COFORGE.NS", 
     "KPITTECH.NS", "CYIENT.NS", "AFFLE.NS", "NEWGEN.NS",
     
-    # Consumption (16 stocks)
+    # Consumption (15 stocks)
     "HINDUNILVR.NS", "NESTLEIND.NS", "COLPAL.NS", "GODREJCP.NS", "BRITANNIA.NS", 
     "MARICO.NS", "BHARTIARTL.NS", "PVRINOX.NS", "KALYANKJIL.NS", "DIXON.NS", 
-    "TRENT.NS", "JUBLFOOD.NS", "INDHOTEL.NS", "EIH.NS", "VOLTAS.NS", "BLUESTARCO.NS",
+    "TRENT.NS", "JUBLFOOD.NS", "INDHOTEL.NS", "VOLTAS.NS", "BLUESTARCO.NS",
     
     # Financial Services (14 stocks)
     "ABCAPITAL.NS", "LTF.NS", "TVSMOTOR.NS", "BAJFINANCE.NS", "CHOLAFIN.NS", 
