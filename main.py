@@ -96,7 +96,7 @@ def calculate_stock_metrics(ticker: str) -> Dict[str, Any]:
             "low_52w": low_52w,
             "high_7d": high_7d,
             "drawdown_pct": drawdown_pct,
-            "risk_alert": risk_alert,
+            "risk_alert": bool(risk_alert),
             "last_updated": last_updated
         }
     
