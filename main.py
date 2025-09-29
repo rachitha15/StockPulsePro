@@ -19,28 +19,29 @@ logger = logging.getLogger(__name__)
 # Comprehensive NSE watchlist tickers (72 stocks across key growth sectors)
 WATCHLIST_TICKERS = [
     # Platform/Fintech/Capital Markets (19 stocks)
-    "SWIGGY.NS", "ZOMATO.NS", "NYKAA.NS", "PBFINTECH.NS", "DELHIVERY.NS", 
-    "ANGELONE.NS", "NSDL.NS", "CAMS.NS", "KFIN.NS", "CDSL.NS", 
+    "SWIGGY.NS", "ETERNAL.NS", "NYKAA.NS", "POLICYBZR.NS", "DELHIVERY.NS", 
+    "ANGELONE.NS", "NSDL.NS", "CAMS.NS", "KFINTECH.NS", "CDSL.NS", 
     "BSE.NS", "MCX.NS", "JIOFIN.NS", "NUVAMA.NS", "MOTILALOFS.NS", 
     "360ONE.NS", "HDFCAMC.NS", "UTIAMC.NS", "NAM-INDIA.NS",
     
-    # Healthcare Services (12 stocks)
+    # Healthcare Services (15 stocks)
     "APOLLOHOSP.NS", "MAXHEALTH.NS", "FORTIS.NS", "MEDANTA.NS", "NH.NS", 
     "ASTERDM.NS", "KIMS.NS", "LALPATHLAB.NS", "SYNGENE.NS", "RAINBOW.NS", 
-    "METROPOLIS.NS", "SUVEN.NS",
+    "METROPOLIS.NS", "SUVEN.NS", "THYROCARE.NS", "GODIGIT.NS", "NETWEB.NS",
     
     # IT Services (8 stocks)
-    "BSOFT.NS", "HCLTECH.NS", "PERSISTSYS.NS", "COFORGE.NS", 
+    "BSOFT.NS", "HCLTECH.NS", "PERSISTENT.NS", "COFORGE.NS", 
     "KPITTECH.NS", "CYIENT.NS", "AFFLE.NS", "NEWGEN.NS",
     
-    # Consumption (11 stocks)
+    # Consumption (16 stocks)
     "HINDUNILVR.NS", "NESTLEIND.NS", "COLPAL.NS", "GODREJCP.NS", "BRITANNIA.NS", 
     "MARICO.NS", "BHARTIARTL.NS", "PVRINOX.NS", "KALYANKJIL.NS", "DIXON.NS", 
-    "TRENT.NS",
+    "TRENT.NS", "JUBLFOOD.NS", "INDHOTEL.NS", "EIH.NS", "VOLTAS.NS", "BLUESTARCO.NS",
     
-    # Financial Services (9 stocks)
+    # Financial Services (14 stocks)
     "ABCAPITAL.NS", "LTF.NS", "TVSMOTOR.NS", "BAJFINANCE.NS", "CHOLAFIN.NS", 
-    "SHRIRAMFIN.NS", "HDFCLIFE.NS", "ICICIGI.NS", "STARHEALTH.NS"
+    "SHRIRAMFIN.NS", "HDFCLIFE.NS", "ICICIGI.NS", "STARHEALTH.NS", "SUNDARMFIN.NS",
+    "BAJAJHFL.NS", "BAJAJHLDNG.NS", "SBICARD.NS", "LICHSGFIN.NS"
 ]
 
 def get_stock_data(ticker: str) -> pd.DataFrame:
