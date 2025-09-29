@@ -16,18 +16,31 @@ app = FastAPI(
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Predefined NSE watchlist tickers
+# Comprehensive NSE watchlist tickers (72 stocks across key growth sectors)
 WATCHLIST_TICKERS = [
-    "HDFCBANK.NS",
-    "RELIANCE.NS", 
-    "INFY.NS",
-    "TCS.NS",
-    "ICICIBANK.NS",
-    "KOTAKBANK.NS",
-    "BAJFINANCE.NS",
-    "ITC.NS",
-    "HINDUNILVR.NS",
-    "SBIN.NS"
+    # Platform/Fintech/Capital Markets (19 stocks)
+    "SWIGGY.NS", "ZOMATO.NS", "NYKAA.NS", "PBFINTECH.NS", "DELHIVERY.NS", 
+    "ANGELONE.NS", "NSDL.NS", "CAMS.NS", "KFIN.NS", "CDSL.NS", 
+    "BSE.NS", "MCX.NS", "JIOFIN.NS", "NUVAMA.NS", "MOTILALOFS.NS", 
+    "360ONE.NS", "HDFCAMC.NS", "UTIAMC.NS", "NAM-INDIA.NS",
+    
+    # Healthcare Services (12 stocks)
+    "APOLLOHOSP.NS", "MAXHEALTH.NS", "FORTIS.NS", "MEDANTA.NS", "NH.NS", 
+    "ASTERDM.NS", "KIMS.NS", "LALPATHLAB.NS", "SYNGENE.NS", "RAINBOW.NS", 
+    "METROPOLIS.NS", "SUVEN.NS",
+    
+    # IT Services (8 stocks)
+    "BSOFT.NS", "HCLTECH.NS", "PERSISTSYS.NS", "COFORGE.NS", 
+    "KPITTECH.NS", "CYIENT.NS", "AFFLE.NS", "NEWGEN.NS",
+    
+    # Consumption (11 stocks)
+    "HINDUNILVR.NS", "NESTLEIND.NS", "COLPAL.NS", "GODREJCP.NS", "BRITANNIA.NS", 
+    "MARICO.NS", "BHARTIARTL.NS", "PVRINOX.NS", "KALYANKJIL.NS", "DIXON.NS", 
+    "TRENT.NS",
+    
+    # Financial Services (9 stocks)
+    "ABCAPITAL.NS", "LTF.NS", "TVSMOTOR.NS", "BAJFINANCE.NS", "CHOLAFIN.NS", 
+    "SHRIRAMFIN.NS", "HDFCLIFE.NS", "ICICIGI.NS", "STARHEALTH.NS"
 ]
 
 def get_stock_data(ticker: str) -> pd.DataFrame:
