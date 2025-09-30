@@ -62,10 +62,10 @@ def calculate_moving_average(data: pd.Series, window: int) -> Optional[float]:
     if len(data) < window:
         return None
     ma_series = data.rolling(window=window).mean()
-    return round(float(ma_series.iloc[-1]), 2)
+    return round(float(ma_series.iloc[-2]), 2)
 
 def calculate_stock_metrics(ticker: str) -> Dict[str, Any]:
-    """Calculate all stock metrics for a given ticker"""
+    """Calculate all stock metrics for a given ticker using previous trading day close"""
     try:
         data = get_stock_data(ticker)
         
@@ -74,21 +74,21 @@ def calculate_stock_metrics(ticker: str) -> Dict[str, Any]:
         
         close_prices = data['Close'].copy()
         
-        # Last trading price (LTP)
-        ltp = round(float(close_prices.iloc[-1]), 2)
+        # Previous trading day closing price (LTP)
+        ltp = round(float(close_prices.iloc[-2]), 2)
         
-        # Moving averages
+        # Moving averages (calculated up to previous day)
         dma_50 = calculate_moving_average(close_prices, 50)
         dma_150 = calculate_moving_average(close_prices, 150)
         dma_200 = calculate_moving_average(close_prices, 200)
         
-        # 52-week high and low (last 252 trading days)
-        last_252_days = close_prices.tail(min(252, len(close_prices)))
+        # 52-week high and low (last 252 trading days, excluding current day)
+        last_252_days = close_prices.iloc[:-1].tail(min(252, len(close_prices) - 1))
         high_52w = round(last_252_days.max(), 2)
         low_52w = round(last_252_days.min(), 2)
         
-        # 7-day high (last 7 trading days)
-        last_7_days = close_prices.tail(min(7, len(close_prices)))
+        # 7-day high (last 7 trading days, excluding current day)
+        last_7_days = close_prices.iloc[:-1].tail(min(7, len(close_prices) - 1))
         high_7d = round(last_7_days.max(), 2)
         
         # Drawdown percentage from 7-day high
@@ -97,8 +97,8 @@ def calculate_stock_metrics(ticker: str) -> Dict[str, Any]:
         # Risk alert flag (true if drawdown >= 5%)
         risk_alert = drawdown_pct >= 5.0
         
-        # Last updated date
-        last_updated = pd.Timestamp(data.index[-1]).strftime("%Y-%m-%d")
+        # Previous trading day date
+        last_updated = pd.Timestamp(data.index[-2]).strftime("%Y-%m-%d")
         
         return {
             "ticker": ticker,
@@ -177,21 +177,21 @@ def get_watchlist_metrics():
 
 @app.get("/currency/usdinr")
 def get_usdinr_rate():
-    """Get current USD/INR exchange rate"""
+    """Get previous trading day USD/INR exchange rate"""
     try:
         # Fetch USD/INR rate using Yahoo Finance
         currency_ticker = "USDINR=X"
         currency = yf.Ticker(currency_ticker)
         
-        # Get latest data
-        data = currency.history(period="1d")
+        # Get 5 days of data to ensure we have previous day
+        data = currency.history(period="5d")
         
         if data.empty:
             raise ValueError("No currency data available")
         
-        # Get the latest close price
-        latest_rate = round(data['Close'].iloc[-1], 4)
-        last_updated = pd.Timestamp(data.index[-1]).strftime("%Y-%m-%d %H:%M:%S")
+        # Get the previous trading day close price
+        latest_rate = round(data['Close'].iloc[-2], 4)
+        last_updated = pd.Timestamp(data.index[-2]).strftime("%Y-%m-%d")
         
         return JSONResponse(content={
             "pair": "USD/INR",
