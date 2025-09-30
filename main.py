@@ -16,33 +16,49 @@ app = FastAPI(
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Comprehensive NSE watchlist tickers (70 stocks across key growth sectors)
-WATCHLIST_TICKERS = [
-    # Platform/Fintech/Capital Markets (18 stocks)
-    "SWIGGY.NS", "ETERNAL.NS", "NYKAA.NS", "POLICYBZR.NS", "DELHIVERY.NS", 
-    "ANGELONE.NS", "CAMS.NS", "KFINTECH.NS", "CDSL.NS", 
-    "BSE.NS", "MCX.NS", "JIOFIN.NS", "NUVAMA.NS", "MOTILALOFS.NS", 
-    "360ONE.NS", "HDFCAMC.NS", "UTIAMC.NS", "NAM-INDIA.NS",
-    
-    # Healthcare Services (15 stocks)
-    "APOLLOHOSP.NS", "MAXHEALTH.NS", "FORTIS.NS", "MEDANTA.NS", "NH.NS", 
-    "ASTERDM.NS", "KIMS.NS", "LALPATHLAB.NS", "SYNGENE.NS", "RAINBOW.NS", 
-    "METROPOLIS.NS", "SUVEN.NS", "THYROCARE.NS", "GODIGIT.NS", "NETWEB.NS",
-    
-    # IT Services (8 stocks)
-    "BSOFT.NS", "HCLTECH.NS", "PERSISTENT.NS", "COFORGE.NS", 
-    "KPITTECH.NS", "CYIENT.NS", "AFFLE.NS", "NEWGEN.NS",
-    
-    # Consumption (15 stocks)
-    "HINDUNILVR.NS", "NESTLEIND.NS", "COLPAL.NS", "GODREJCP.NS", "BRITANNIA.NS", 
-    "MARICO.NS", "BHARTIARTL.NS", "PVRINOX.NS", "KALYANKJIL.NS", "DIXON.NS", 
-    "TRENT.NS", "JUBLFOOD.NS", "INDHOTEL.NS", "VOLTAS.NS", "BLUESTARCO.NS",
-    
-    # Financial Services (14 stocks)
-    "ABCAPITAL.NS", "LTF.NS", "TVSMOTOR.NS", "BAJFINANCE.NS", "CHOLAFIN.NS", 
-    "SHRIRAMFIN.NS", "HDFCLIFE.NS", "ICICIGI.NS", "STARHEALTH.NS", "SUNDARMFIN.NS",
-    "BAJAJHFL.NS", "BAJAJHLDNG.NS", "SBICARD.NS", "LICHSGFIN.NS"
-]
+# Comprehensive NSE watchlist organized by categories with benchmarks
+WATCHLIST_CATEGORIES = {
+    "Platform/Fintech": {
+        "benchmark": None,  # No benchmark for this category
+        "stocks": [
+            "SWIGGY.NS", "ETERNAL.NS", "NYKAA.NS", "POLICYBZR.NS", "DELHIVERY.NS", 
+            "ANGELONE.NS", "CAMS.NS", "KFINTECH.NS", "CDSL.NS", 
+            "BSE.NS", "MCX.NS", "JIOFIN.NS", "NUVAMA.NS", "MOTILALOFS.NS", 
+            "360ONE.NS", "HDFCAMC.NS", "UTIAMC.NS", "NAM-INDIA.NS"
+        ]
+    },
+    "Healthcare": {
+        "benchmark": "HEALTHIETF.NS",
+        "stocks": [
+            "APOLLOHOSP.NS", "MAXHEALTH.NS", "FORTIS.NS", "MEDANTA.NS", "NH.NS", 
+            "ASTERDM.NS", "KIMS.NS", "LALPATHLAB.NS", "SYNGENE.NS", "RAINBOW.NS", 
+            "METROPOLIS.NS", "SUVEN.NS", "THYROCARE.NS", "GODIGIT.NS", "NETWEB.NS"
+        ]
+    },
+    "IT Services": {
+        "benchmark": "^CNXIT",
+        "stocks": [
+            "BSOFT.NS", "HCLTECH.NS", "PERSISTENT.NS", "COFORGE.NS", 
+            "KPITTECH.NS", "CYIENT.NS", "AFFLE.NS", "NEWGEN.NS"
+        ]
+    },
+    "Consumption": {
+        "benchmark": "AXISCETF.NS",
+        "stocks": [
+            "HINDUNILVR.NS", "NESTLEIND.NS", "COLPAL.NS", "GODREJCP.NS", "BRITANNIA.NS", 
+            "MARICO.NS", "BHARTIARTL.NS", "PVRINOX.NS", "KALYANKJIL.NS", "DIXON.NS", 
+            "TRENT.NS", "JUBLFOOD.NS", "INDHOTEL.NS", "VOLTAS.NS", "BLUESTARCO.NS"
+        ]
+    },
+    "Financial Services": {
+        "benchmark": "FINIETF.NS",
+        "stocks": [
+            "ABCAPITAL.NS", "LTF.NS", "TVSMOTOR.NS", "BAJFINANCE.NS", "CHOLAFIN.NS", 
+            "SHRIRAMFIN.NS", "HDFCLIFE.NS", "ICICIGI.NS", "STARHEALTH.NS", "SUNDARMFIN.NS",
+            "BAJAJHFL.NS", "BAJAJHLDNG.NS", "SBICARD.NS", "LICHSGFIN.NS"
+        ]
+    }
+}
 
 def get_stock_data(ticker: str) -> pd.DataFrame:
     """Fetch 1 year of stock data using yfinance"""
@@ -154,22 +170,47 @@ def get_stock_metrics(ticker: str = Query(..., description="Stock ticker symbol 
 
 @app.get("/watchlist/metrics")
 def get_watchlist_metrics():
-    """Get stock metrics for all tickers in the predefined watchlist"""
+    """Get stock metrics for all tickers in the predefined watchlist, grouped by category with benchmarks"""
     try:
-        results = []
+        grouped_metrics = {}
         failed_tickers = []
+        total_stocks = 0
+        total_benchmarks = 0
         
-        for ticker in WATCHLIST_TICKERS:
-            try:
-                metrics = calculate_stock_metrics(ticker)
-                results.append(metrics)
-            except Exception as e:
-                logger.warning(f"Failed to get metrics for {ticker}: {str(e)}")
-                failed_tickers.append(ticker)
+        for category, category_data in WATCHLIST_CATEGORIES.items():
+            category_stocks = []
+            benchmark_data = None
+            
+            # Process benchmark if available
+            if category_data["benchmark"]:
+                try:
+                    benchmark_data = calculate_stock_metrics(category_data["benchmark"])
+                    total_benchmarks += 1
+                except Exception as e:
+                    logger.warning(f"Failed to get benchmark for {category}: {str(e)}")
+                    failed_tickers.append(category_data["benchmark"])
+            
+            # Process stocks in this category
+            for ticker in category_data["stocks"]:
+                try:
+                    metrics = calculate_stock_metrics(ticker)
+                    category_stocks.append(metrics)
+                    total_stocks += 1
+                except Exception as e:
+                    logger.warning(f"Failed to get metrics for {ticker}: {str(e)}")
+                    failed_tickers.append(ticker)
+            
+            # Add category to grouped response
+            grouped_metrics[category] = {
+                "benchmark": benchmark_data,
+                "stocks": category_stocks,
+                "stock_count": len(category_stocks)
+            }
         
         response = {
-            "watchlist_metrics": results,
-            "successful_count": len(results),
+            "grouped_metrics": grouped_metrics,
+            "total_stocks": total_stocks,
+            "total_benchmarks": total_benchmarks,
             "failed_tickers": failed_tickers if failed_tickers else []
         }
         
