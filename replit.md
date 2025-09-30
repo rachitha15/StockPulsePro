@@ -6,11 +6,12 @@ This is a fully functional REST API service built with FastAPI that provides com
 
 ## Recent Changes (September 30, 2025)
 
+- ✅ **Sector Benchmarks & Grouped Response**: Added 4 sector benchmark indices (HEALTHIETF.NS, ^CNXIT, AXISCETF.NS, FINIETF.NS) and restructured /watchlist/metrics to return grouped data by category with benchmark metrics for easy sector comparison
 - ✅ **Peak Date Metric**: Added peak_7d_date field showing the exact date when 7-day high occurred for better timing analysis
 - ✅ **Previous Day Close Metrics**: Modified all endpoints to return previous trading day closing data instead of real-time metrics for consistency
 - ✅ **Comprehensive Watchlist**: Expanded from 10 to 70 NSE stocks across Platform/Fintech (18), Healthcare (15), IT (8), Consumption (15), and Financial Services (14) sectors
 - ✅ **Ticker Symbol Updates**: Corrected failing tickers (ETERNAL for Zomato, POLICYBZR for PB Fintech, KFINTECH, PERSISTENT) 
-- ✅ **100% Success Rate**: All 70 stocks in watchlist processing successfully with 0 failures
+- ✅ **100% Success Rate**: All 70 stocks and 4 benchmarks processing successfully with 0 failures
 - ✅ **Three REST Endpoints**: /stock/metrics, /watchlist/metrics, /currency/usdinr all working correctly
 - ✅ **Stock Metrics Engine**: LTP, 50/150/200 DMA calculations, 52W High/Low, 7D High, peak_7d_date, drawdown %, risk alerts
 - ✅ **Production Deployment**: requirements.txt and Procfile configured for Render deployment
@@ -29,7 +30,7 @@ The application uses FastAPI as the web framework, chosen for its high performan
 The system leverages pandas for data manipulation and analysis operations. This choice enables efficient handling of time-series stock data, complex calculations, and data transformations. The pandas DataFrame structure is well-suited for financial data analysis and integrates seamlessly with the yfinance library.
 
 ### Stock Data Architecture
-The application implements a ticker-based system focusing on NSE (National Stock Exchange) stocks. A predefined watchlist of major Indian stocks is hardcoded, including blue-chip companies like HDFC Bank, Reliance, Infosys, and TCS. This approach ensures consistent data quality and reduces API complexity by limiting the scope to well-established securities.
+The application implements a category-based watchlist system with sector benchmarks. The WATCHLIST_CATEGORIES structure organizes 70 NSE stocks into 5 growth sectors: Platform/Fintech (18 stocks), Healthcare (15 stocks), IT Services (8 stocks), Consumption (15 stocks), and Financial Services (14 stocks). Each sector (except Platform/Fintech) includes a benchmark index (HEALTHIETF.NS, ^CNXIT, AXISCETF.NS, FINIETF.NS) for performance comparison. The /watchlist/metrics endpoint returns grouped data showing each sector's benchmark alongside its stocks, enabling easy sector-level analysis and stock-to-benchmark comparisons.
 
 ### Technical Analysis Engine
 The system includes functionality for calculating technical indicators, specifically moving averages. The architecture supports window-based calculations on historical price data, with error handling for insufficient data scenarios. This modular approach allows for easy extension with additional technical indicators.
