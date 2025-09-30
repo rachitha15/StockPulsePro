@@ -91,6 +91,9 @@ def calculate_stock_metrics(ticker: str) -> Dict[str, Any]:
         last_7_days = close_prices.iloc[:-1].tail(min(7, len(close_prices) - 1))
         high_7d = round(last_7_days.max(), 2)
         
+        # Date when 7-day high occurred
+        peak_7d_date = pd.Timestamp(last_7_days.idxmax()).strftime("%Y-%m-%d")
+        
         # Drawdown percentage from 7-day high
         drawdown_pct = round(((high_7d - ltp) / high_7d) * 100, 2) if high_7d > 0 else 0
         
@@ -109,6 +112,7 @@ def calculate_stock_metrics(ticker: str) -> Dict[str, Any]:
             "high_52w": high_52w,
             "low_52w": low_52w,
             "high_7d": high_7d,
+            "peak_7d_date": peak_7d_date,
             "drawdown_pct": drawdown_pct,
             "risk_alert": bool(risk_alert),
             "last_updated": last_updated
