@@ -2,17 +2,18 @@
 
 ## Overview
 
-This is a fully functional REST API service built with FastAPI that provides comprehensive Indian stock market metrics and analytics. The application serves three main endpoints for stock data analysis, focuses on tracking a predefined watchlist of major NSE (National Stock Exchange) stocks, fetches real-time and historical data from Yahoo Finance, and performs advanced technical analysis calculations. It's production-ready and designed to serve as a backend service for Custom GPTs and stock market monitoring applications.
+This is a fully functional REST API service built with FastAPI that provides comprehensive Indian stock market metrics and analytics. The application serves three main endpoints for stock data analysis, focuses on tracking a predefined watchlist of 70 NSE (National Stock Exchange) stocks across key growth sectors, fetches historical data from Yahoo Finance, and performs advanced technical analysis calculations. All metrics are based on **previous trading day closing data** for consistency. It's production-ready and designed to serve as a backend service for Custom GPTs and stock market monitoring applications.
 
-## Recent Changes (September 29, 2025)
+## Recent Changes (September 30, 2025)
 
-- ✅ **Complete FastAPI Backend**: Created main.py with full implementation of all required endpoints
+- ✅ **Previous Day Close Metrics**: Modified all endpoints to return previous trading day closing data instead of real-time metrics for consistency
+- ✅ **Comprehensive Watchlist**: Expanded from 10 to 70 NSE stocks across Platform/Fintech (18), Healthcare (15), IT (8), Consumption (15), and Financial Services (14) sectors
+- ✅ **Ticker Symbol Updates**: Corrected failing tickers (ETERNAL for Zomato, POLICYBZR for PB Fintech, KFINTECH, PERSISTENT) 
+- ✅ **100% Success Rate**: All 70 stocks in watchlist processing successfully with 0 failures
 - ✅ **Three REST Endpoints**: /stock/metrics, /watchlist/metrics, /currency/usdinr all working correctly
 - ✅ **Stock Metrics Engine**: LTP, 50/150/200 DMA calculations, 52W High/Low, 7D High, drawdown %, risk alerts
 - ✅ **Production Deployment**: requirements.txt and Procfile configured for Render deployment
 - ✅ **Server Configuration**: FastAPI server running successfully on port 8000 with proper logging
-- ✅ **Testing Complete**: All endpoints tested and returning accurate JSON data
-- ✅ **Architect Reviewed**: Code quality and requirements compliance verified
 
 ## User Preferences
 
